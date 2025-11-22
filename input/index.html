@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Input Data Penduduk</title>
+</head>
+<body>
+    <h2>Form Input</h2>
+
+    <form action="input.php" method="post" onsubmit="return validateForm(event)">
+        <label for="kec">Kecamatan:</label><br>
+        <input type="text" id="kec" name="kecamatan" required><br>
+
+        <label for="long">Longitude:</label><br>
+        <input type="text" id="long" name="longitude" required><br>
+
+        <label for="lat">Latitude:</label><br>
+        <input type="text" id="lat" name="latitude" required><br>
+
+        <label for="luas">Luas:</label><br>
+        <input type="text" id="luas" name="luas" required><br>
+
+        <label for="jml_pddk">Jumlah Penduduk:</label><br>
+        <input type="text" id="jml_pddk" name="jumlah_penduduk" required><br><br>
+
+        <input type="submit" value="Submit">
+    </form>
+
+    <p id="informasi"></p>
+
+    <script>
+        function validateForm(event) {
+            let luas = document.getElementById("luas").value;
+            let text = "";
+
+            if (isNaN(luas) || luas <= 0) {
+                text = "❌ Data luas harus berupa angka dan lebih besar dari nol.";
+                document.getElementById("informasi").innerHTML = text;
+                event.preventDefault();
+                return false;
+            }
+
+            document.getElementById("informasi").innerHTML = "";
+            return true;
+        }
+    </script>
+</body>
+</html>
