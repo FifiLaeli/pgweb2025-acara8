@@ -1,6 +1,6 @@
 <?php
 // LATIHAN07/input/input.php
-require '../koneksi.php'; // <- naik satu level ke folder utama
+require '../koneksi.php'; 
 
 // --- Bagian Penanganan POST Request (Saat Form Dikirim) ---
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -27,8 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt->bind_param("sdddi", $kecamatan, $longitude, $latitude, $luas, $jumlah_penduduk);
 
     if ($stmt->execute()) {
-        // Arahkan kembali ke halaman input.php dengan parameter 'status=success'
-        // untuk menampilkan alert box "Data berhasil disimpan!"
+       
         header("Location: input.php?status=success");
         exit();
     } else {

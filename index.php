@@ -62,7 +62,7 @@
     <div class="left">
         <?php
             // LATIHAN07/index.php
-            require 'koneksi.php'; // Perbaikan: Menggunakan koneksi terpusat
+            require 'koneksi.php'; 
             
             // $conn sudah tersedia
 
